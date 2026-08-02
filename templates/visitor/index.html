@@ -1,0 +1,155 @@
+ {% extends 'visitor/layout.html'%}
+{% load static %}
+{% block content %}
+ <!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex align-items-center">
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 d-lg-flex flex-lg-column justify-content-center align-items-stretch pt-5 pt-lg-0 order-2 order-lg-1" data-aos="fade-up">
+          <div>
+            <h1>MLM GENERAL TRADERS (OPC) PVT LTD</h1>
+            <h2><b>Subscriptions</b></h2>
+            <h4><font style="font-family:Comic Sans MS">Encourage Others, Earn More..!!</font></h4><br>
+            <a href="{%  url 'login1' %}" class="download-btn" title="Already have an account ? Click here to Sign In !!"><i class="bx bxs-log-in"></i> Sign In</a>
+            <a href="{%  url 'register' %}" class="download-btn" title="New user ? Click here to register!!"><i class="bx bxs-user-check"></i> Sign Up</a>
+          </div>
+        </div>
+        <div class="col-lg-6 d-lg-flex flex-lg-column align-items-stretch order-1 order-lg-2 hero-img" data-aos="fade-up">
+          <img src="{% static  'visitor/' %}assets/img/hero-img.png" class="img-fluid" alt="">
+        </div>
+      </div>
+    </div>
+
+  </section><!-- End Hero -->
+
+  <main id="main">
+
+    <!-- ======= App Features Section ======= -->
+    <section id="features" class="features">
+  <div class="container">
+
+        <div class="section-title">
+          <h2>Subscription Payment Features</h2>
+          <p>Recurring payments which automate payments on a schedule.</p>
+        </div>
+
+        <div class="row no-gutters">
+          <div class="col-xl-7 d-flex align-items-stretch order-2 order-lg-1">
+            <div class="content d-flex flex-column justify-content-center">
+              <div class="row">
+                <div class="col-md-6 icon-box aos-init aos-animate" data-aos="fade-up">
+                  <i class="bx bx-receipt"></i>
+                  <h4>Create And Manage Multiple Subscriptions</h4>
+                  <p align="justify">No more worrying about managing multiple subscriptions. 
+                      You can simplify the process and even send a consolidated invoice to a customer who has multiple subscriptions for multiple accounts.</p>
+                </div>
+                <div class="col-md-6 icon-box aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
+                  <i class="bx bx-cube-alt"></i>
+                  <h4>Automate Your Payments</h4>
+                  <p align="justify">Fully automated and online payment mode via your wallet balance and card.</p>
+                </div>
+                <div class="col-md-6 icon-box aos-init aos-animate" data-aos="fade-up" data-aos-delay="200">
+                  <i class="bx bx-notification"></i>
+                  <h4>Notifications</h4>
+                  <p align="justify">Notify the users about the payment through phone, e-mail and through our website.</p>
+                </div>
+                <div class="col-md-6 icon-box aos-init aos-animate" data-aos="fade-up" data-aos-delay="300">
+                  <i class="bx bx-shield"></i>
+                  <h4>Membership Benefits</h4>
+                  <p align="justify"> The subscribed members will earn a monthly commission by referring new members and thereby also promoting company's sales from its shopping portal.
+                  </p>
+                </div>
+                <div class="col-md-6 icon-box aos-init" data-aos="fade-up" data-aos-delay="400">
+                  <i class="bx bx-wallet"></i>
+                  <h4>Multiple Payout</h4>
+                  <p align="justify">This feature helps to make transactions more simpler. It supports multiple payment modes like e-wallet payment, credit card and others.</p>
+                </div>
+                <div class="col-md-6 icon-box aos-init" data-aos="fade-up" data-aos-delay="500">
+                  <i class="bx bx-grid-alt"></i>
+                  <h4>User-Friendly Dashboard</h4>
+                  <p align="justify">This feature allows easy navigation and simple operations.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="image col-xl-5 d-flex align-items-stretch justify-content-center order-1 order-lg-2 aos-init aos-animate" data-aos="fade-left" data-aos-delay="100">
+            <img src="{% static  'visitor/' %}assets/img/features.svg" class="img-fluid" alt="">
+          </div>
+        </div>
+
+      </div>  </section><!-- End App Features Section -->
+
+   
+    <!-- ======= Contact Section ======= -->
+    <section id="contact" class="contact">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Contact</h2>
+          <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
+        </div>
+
+        <div class="row">
+
+          <div class="col-lg-6">
+            <div class="row">
+              <div class="col-lg-6 info" data-aos="fade-up">
+                <i class="bx bx-map"></i>
+                <h4>Address</h4>
+                <p>A108 Adam Street,<br>New York, NY 535022</p>
+              </div>
+              <div class="col-lg-6 info" data-aos="fade-up" data-aos-delay="100">
+                <i class="bx bx-phone"></i>
+                <h4>Call Us</h4>
+                <p>+1 5589 55488 55<br>+1 5589 22548 64</p>
+              </div>
+              <div class="col-lg-6 info" data-aos="fade-up" data-aos-delay="200">
+                <i class="bx bx-envelope"></i>
+                <h4>Email Us</h4>
+                <p>contact@example.com<br>info@example.com</p>
+              </div>
+              <div class="col-lg-6 info" data-aos="fade-up" data-aos-delay="300">
+                <i class="bx bx-time-five"></i>
+                <h4>Working Hours</h4>
+                <p>Mon - Fri: 9AM to 5PM<br>Sunday: 9AM to 1PM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+		  <form action="save_enquery" method="post"  data-aos="fade-up">
+           {% csrf_token %} 
+              <div class="form-group">
+                <input placeholder="Your Name" type="text" name="name" class="form-control" id="name" required data-rule="minlen:4" data-msg="Please enter at least 4 chars" />
+                <div class="php-email-form validate"></div>
+              </div>
+              <div class="form-group">
+                <input placeholder="Your Email" type="email" class="form-control" name="email" id="email" required data-rule="email" data-msg="Please enter a valid email" />
+                <div class="php-email-form validate"></div>
+              </div>
+              <div class="form-group">
+                <input placeholder="Subject" type="text" class="form-control" name="subject" id="subject" required data-rule="minlen:4" data-msg="Please enter at least 8 chars of subject" />
+                <div class="php-email-form validate"></div>
+              </div>
+              <div class="form-group">
+                <textarea placeholder="Message" class="form-control" name="message" rows="5" required data-rule="required" data-msg="Please write something for us"></textarea>
+                <div class="php-email-form validate"></div>
+              </div>
+              <div class="mb-3">
+             
+              </div>
+              <div class="text-center"><button type="submit" class="btn btn-primary">Send Message</button></div>
+             
+            </form>
+            </div>
+
+        </div>
+
+      </div>
+    </section><!-- End Contact Section -->
+
+  </main><!-- End #main -->
+
+  
+{% endblock %}

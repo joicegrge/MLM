@@ -1,0 +1,100 @@
+ {% extends 'customer/customer_layout.html'%}
+{% load static %}
+{% block content %}
+ <div class="content-wrapper">
+					 <div class="row mt-4">
+						<div class="col-lg-8 grid-margin stretch-card">
+							<div class="card card-danger card-outline card-outline-danger">
+							<div class="card-header">
+											<h4 class="card-title">My Commision Request</h4>
+											</div>
+								<div class="card-body">
+									 
+									   <table class="table table-striped table-bordered">
+                <thead>
+                  <tr>
+                    <th>DATE</th>
+                    <th>FULL NAME</th>
+                    <th>COMMISION AMOUNT</th>
+                    
+                    <th>REMARKS</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                    
+                    
+                  </tr>
+                </thead>
+                <tbody>
+				{% for sh in incomedetails  %}
+								
+        
+									<tr>
+                    <td>{{ sh.date }}</td>
+                    <td>{{ sh.name }}</td>
+                    <td>{{ sh.amount }}</td> 
+                    
+                    <td>{{ sh.remarks }}</td>
+                    <td>{{ sh.status }}</td>
+                     
+                    <td>
+                      {% if sh.status == 'requested'  %}
+                      <a onclick="return confirm('are you sure want to delete?')" href="{% url 'delete_commision_request' sh.request_id %}">Delete Request</a></td>
+                      {% endif  %}
+										 			 
+									</tr>
+									
+									
+									{%  endfor %}
+                  
+                 
+                </tbody>
+              </table>
+									 
+									 
+								</div>
+							</div>
+						</div>
+            <div class="col-lg-4 mb-3 mb-lg-0">
+              <div class="card   ">
+                <div class="card-header">
+                  <h4 class="card-title">Create Commision Request</h4>
+                  </div>
+                <div class="card-body pb-0">
+                       <form class="forms-sample" action="{% url 'save_commision_request' %}" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                                                                               
+    
+                                            <div class="form-group row">
+                                                <label for="email" class="col-md-4 col-form-label text-md-right">Amount</label>
+                                                <div class="col-md-6">
+                                                    <input id="amount" type="number" class="form-control " name="amount"  required="">
+                                                                                                    </div>
+                                            </div>
+                                            <div class="form-group row">
+                                              <label for="email" class="col-md-4 col-form-label text-md-right">Message</label>
+                                              <div class="col-md-6">
+                                                  <input id="amount" type="text" class="form-control " name="remarks"  required="">
+                                                                                                  </div>
+                                          </div>
+                                            <div class="form-group row mb-0">
+                                                <div class="col-md-6 offset-md-4">
+                          <input type="hidden" name="fk_user_id" value="{{ profile.id }}" />
+                                                    <button type="submit" class="btn btn-primary">Request Commision
+                                                    </button>
+                                                    <br>
+                                                    <br>
+                                                    <br>
+                                                    
+                                                </div>
+                                            </div>
+                                        </form>
+            
+                  
+                </div>
+              </div>
+            </div>
+
+					</div>
+					  </div>
+				<!-- content-wrapper ends -->
+{% endblock %}

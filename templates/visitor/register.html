@@ -1,0 +1,149 @@
+ {% extends 'visitor/layout.html'%}
+{% load static %}
+{% block content %}
+ <main id="main" style="margin-top: 170px;">
+<section class="breadcrumbs">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <h2>Sign In</h2>
+          <ol>
+            <li><a href="{%  url 'index' %}">Home</a></li>
+            <li>Register</li>
+          </ol>
+        </div>
+      </div>
+    </section><!-- End Breadcrumbs Section -->
+
+    <section class="inner-page">
+       
+<div class="container">
+    <div class="row content">
+        <div class="col-md-4 aos-init aos-animate" data-aos="fade-right">
+            <img src="{% static  'visitor/' %}assets/img/details-3.png" class="img-fluid" alt="">
+        </div>
+        <div class="col-md-8 pt-5 aos-init aos-animate" data-aos="fade-up">
+		 {% if messages %}
+		 
+			<div class="container-fluid">
+			<div class="row"> 
+			<div class="col-md-12">
+			{% for message in messages %}
+							<div class="alert {{ message.tags }}">
+								
+								<h2 class="">{{ message }}</h2>
+								
+							</div>
+							{% endfor %}
+						</div>
+					</div>
+				</div>
+			 
+							{% endif %}
+            <div class="card">
+                <div class="card-header">Register</div>
+                <div class="card-body">
+                    <form autocomplete="off" method="POST" action="{%  url 'save_register' %}">
+					  {% csrf_token %}
+                                                                            <div class="form-group row">
+                                            <label for="name" class="col-md-4 col-form-label text-md-right">Name</label>
+                                                <div class="col-md-6">
+                                                    <input id="name" type="text" class="form-control " name="name" value="" required="" autofocus="">
+                                                                                                        </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label for="email" class="col-md-4 col-form-label text-md-right">E-Mail Address</label>
+                                            <div class="col-md-6">
+                                                <input id="email" type="text" class="form-control " name="email" value="" required="">
+                                                                                                </div>
+                                        </div>
+
+
+                                        <div class="form-group row">
+                                        <label for="phone" class="col-md-4 col-form-label text-md-right">Phone Number</label>
+                                                       <div class="col-md-6">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">
+                                                                    +91
+                                                        </div>
+                                                    </div> 
+                                                    <input id="phone" maxlength="10" type="text" class="form-control " name="phone" value="" required="" autofocus="">
+                                                                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                        
+
+                                        <div class="form-group row">
+                                            <label for="password" class="col-md-4 col-form-label text-md-right">Password</label>
+                                            <div class="col-md-6">
+                                                <input id="password" type="password" class="form-control " name="password" required="">
+                                                                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label for="password-confirm" class="col-md-4 col-form-label text-md-right">Confirm Password</label>
+                                                <div class="col-md-6">
+                                                    <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required="">
+                                                </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label for="referral_id" class="col-4 col-form-label text-md-right">Referral ID</label> 
+                                            <div class="col-md-6">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">
+                                                             AFPA-
+                                                        </div>
+                                                    </div> 
+                                                                                                            <input id="referral_id" type="text" class="form-control " value="" name="referral_id" autocomplete="referral_id">
+                                                                                                        <div class="input-group-append">
+                                                        <div class="input-group-text" data-toggle="tooltip" data-placement="right" title="" data-original-title="Enter the Account ID of your referred person !!"><b>?</b>
+                                                            <i class="fas fa-question-circle"></i>
+                                                        </div>
+                                                    </div>
+                                                     
+                                                </div>
+                                            </div>
+                                        </div> 
+                                       
+                                        <div class="form-group row">
+                                            <label for="spill_over_id" class="col-md-4 col-form-label text-md-right">Spill Over ID</label>
+                                            <div class="col-md-6">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">
+                                                            AFPA- 
+                                                        </div>
+                                                    </div> 
+                                                    <input id="spill_over_id" type="text" class="form-control " name="spill_over_id" value="{{ pid }}">
+                                                        <div class="input-group-append">      
+                                                            <div class="input-group-text" data-toggle="tooltip" data-placement="right" title="" data-original-title="Account ID / Referral ID of the person whom you want as your parent !!"><b>?</b>
+                                                                <i class="fas fa-question-circle"></i>
+                                                            </div>
+                                                        </div>
+                                                                                                        </div>
+                                            </div>
+                                        </div>
+                        
+                                        <div class="form-group row mb-0">
+                                            <div class="col-md-6 offset-md-4">
+                                                <button type="submit" class="btn btn-primary">Register
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+				</div>
+        </div>
+    </div>
+</div>
+    </div>
+	
+	
+	</section>
+
+  </main>
+{% endblock %}

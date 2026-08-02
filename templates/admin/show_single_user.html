@@ -1,0 +1,144 @@
+ {% extends 'admin/admin_layout.html'%}
+{% load static %}
+{% block content %}
+ <div class="content-wrapper">
+					 <div class="row mt-4">
+				<div class="col-lg-8">
+					<div class="card card-danger card-outline card-outline-danger">
+						<div class="card-header">
+							<h4 class="card-title">PROFILE</h4>
+						</div>
+					  <div class="card-body">
+
+
+
+							<div class="row">
+								<div class="col-lg-4">
+		              <div class="col-lg-8">
+										<div class="position-relative">
+                    <form class="forms-sample" action="{% url 'upload_photo' %}" method="POST" enctype="multipart/form-data">
+                      {% csrf_token %}                                    
+					
+					<img src="{% get_media_prefix %}/{{ profile.user_image   }}" class="w-100" alt=""><br><br>
+                                       
+                      
+                      </form>
+										</div>
+									</div>
+								</div>
+								<div class="col-lg-4">
+									<h4 class="card-title">Basic Details</h4><br>
+									<div class="row">
+										<div class="col-sm-12">
+											<ul class="graphl-legend-rectangle">
+												<li><span class="bg-danger"></span><b>Name </b>: {{ profile.name }}</li>
+												<li><span class="bg-warning"></span><b>Email </b>: {{ profile.email }}</li>
+                        <li><span class="bg-info"></span><b>Phone Number</b> : 9496325505</li>
+                                                <li><span class="bg-info"></span><b>Address</b> : {{ profile.address }}</li> 
+                        
+                                                
+                                                                        <li><span class="bg-info"></span><b>Profile Status </b> : <font color="red">  {{ profile.user_status }} </font></li> 
+                                              </ul>
+										</div>
+                                        						
+                </div>
+								</div>
+                
+                
+							</div>
+						</div>
+					</div>
+        </div>
+        
+        
+        
+				<div class="col-lg-4 mb-3 mb-lg-0">
+					<div class="card congratulation-bg text-center">
+						<div class="card-body pb-0">
+							 
+                    							<h2 class="mt-2 text-white mb-3 font-weight-bold">Congratulations
+                  {{ profile.name }}
+							</h2>
+							<p>Your Referral link is  </p>
+              <div class="form-group">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+									  <button onclick="myFunction()" class=" btn btn-outline-primary btn-fw">
+                      <i class="mdi mdi-content-copy"></i>  
+                    </button>
+                  </div>
+                                 
+                  <input id="referral" type="text" class="form-control col-md-12" name="referral" readonly="readonly" value="http://127.0.0.1:8000/register_by_pid/{{ profile.id }}">
+             
+                                  </div>
+              </div>
+            </div>
+					</div>
+				</div>
+      </div>
+
+
+
+
+
+ <div class="row mt-4">
+				<div class="col-lg-8">
+					<div class="card card-danger card-outline card-outline-danger">
+						<div class="card-header">
+							<h4 class="card-title">KYC DOCUMENTS</h4>
+						</div>
+					  <div class="card-body">
+
+							<table class="table table-bordered">
+								<tr>
+									<th>DOC TYPE</th>
+									<th>ID NUMBER</th>
+									<th>FILE</th>
+									<th>STATUS</th>
+									<th>ACTION</th>
+									
+								</tr>
+										{% for k in kyc  %}
+								
+        
+									<tr>
+                    <td>{{ k.type }}</td>
+					<td>{{ k.identification_number }}</td>
+					<td> 
+					
+					<img src="{% get_media_prefix %}/{{ k.path   }}"  width="200">
+					
+					</td>
+					<td>{{ k.status }}</td>
+					 
+					 
+       
+                    <td> 
+					{% if k.status == 'inactive' %}
+					<a class="btn btn-primary btn-xs"   href="{% url 'activate_kyc' k.id %}">Activate</a>  
+					{% endif %}
+					</td>
+                    
+										 
+									</tr>
+									
+									
+									{%  endfor %}
+							</table>
+ 
+						</div>
+					</div>
+        </div>
+        
+        
+         
+		 	 
+		 
+		 
+      </div>
+
+
+
+					 </div>
+				<!-- content-wrapper ends -->
+{% endblock %}

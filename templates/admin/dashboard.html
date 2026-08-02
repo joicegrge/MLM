@@ -1,0 +1,47 @@
+ {% extends 'admin/admin_layout.html'%}
+{% load static %}
+{% block content %}
+ <div class="content-wrapper">
+					 <div class="row mt-4">
+						<div class="col-lg-8 grid-margin stretch-card">
+							<div class="card card-danger card-outline card-outline-danger">
+							<div class="card-header">
+											<h4 class="card-title">Accounts Request</h4>
+											</div>
+								<div class="card-body">
+									<div class="row">
+									 	<div class="col-lg-12">
+											 
+											<div class="row">
+												 
+												<div class="col-sm-12">
+													<ul class="graphl-legend-rectangle">
+														<li><span class="bg-danger"></span><a href="{% url 'new_users' %}">New User Request</a></li>
+														 
+														 
+													</ul>
+												</div>
+											</div>
+											 
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-4 mb-3 mb-lg-0">
+							<div class="card congratulation-bg text-center">
+								<div class="card-body pb-0">
+									<img src="{% static  'admin/' %}images/dashboard/face29.png" alt="">  
+									<h2 class="mt-3 text-white mb-3 font-weight-bold"> 
+										Welcome Administrator
+
+									</h2>
+									<p>You are logged In..!!
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					  </div>
+				<!-- content-wrapper ends -->
+{% endblock %}

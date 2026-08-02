@@ -1,0 +1,121 @@
+ {% extends 'customer/customer_layout.html'%}
+{% load static %}
+{% block content %}
+ <div class="content-wrapper">
+					 <div class="row mt-4">
+				<div class="col-lg-7">
+					<div class="card card-danger card-outline card-outline-danger">
+						<div class="card-header">
+							<h4 class="card-title">ACCOUNT DETAILS</h4>
+						</div>
+					  <div class="card-body">
+
+
+
+							<div class="row">
+								<div class="col-lg-4">
+		              <div class="col-lg-8">
+										<div class="position-relative"> 
+                                                     
+					
+					<img src="{% get_media_prefix %}/{{ profile.user_image   }}" class="w-100" alt=""><br><br>
+                                          
+										</div>
+									</div>
+								</div>
+								<div class="col-lg-4">
+									<h4 class="card-title">Basic Details</h4><br>
+									<div class="row">
+										<div class="col-sm-12">
+											<ul class="graphl-legend-rectangle">
+												<li><span class="bg-danger"></span><b>Account Holder Name </b>: {{ profile.account_holder_name }}</li>
+												<li><span class="bg-warning"></span><b>Bank </b>: {{ profile.bank_name }}</li>
+                        <li><span class="bg-info"></span><b>Branch Name</b> : {{ profile.branch_name }} </li>
+                                                <li><span class="bg-info"></span><b>Account No</b> : {{ profile.acct_no }}</li> 
+                        
+                                                
+                                                                        <li><span class="bg-info"></span><b>IFSC Code</b> : <font color="red">  {{ profile.ifsc_code }} </font></li> 
+                                              </ul>
+										</div>
+                                       
+										
+                </div>
+								</div>
+             
+							</div>
+						</div>
+					</div>
+        </div>
+        
+    
+		
+				<div class="col-lg-5 mb-3 mb-lg-0">
+					<div class="card   ">
+						<div class="card-body pb-0">
+							       <form autocomplete="off" method="POST" action="{%  url 'update_account' %}">
+					  {% csrf_token %}
+                                                                            <div class="form-group row">
+                                            <label for="name" class="col-md-4 col-form-label text-md-right">Account Holder Name</label>
+                                                <div class="col-md-6">
+                                                    <input id="name" type="text" class="form-control " name="account_holder_name" value="{{ profile.account_holder_name }}" required="" autofocus="">
+                                                                                                        </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label for="email" class="col-md-4 col-form-label text-md-right">Bank Name</label>
+                                            <div class="col-md-6">
+                                                <input id="email" type="text" class="form-control " name="bank_name" value="{{ profile.bank_name }}" required="">
+                                                                                                </div>
+                                        </div>
+
+
+                                        <div class="form-group row">
+                                        <label for="phone" class="col-md-4 col-form-label text-md-right">Branch Name</label>
+                                                       <div class="col-md-6">
+                                                 
+                                                    <input id="phone"   type="text" class="form-control " name="branch_name" value="{{ profile.branch_name }}" required="" autofocus="">
+                                                       
+                                            </div>
+
+                                           </div>
+                                        
+
+                                        <div class="form-group row">
+                                            <label for="password" class="col-md-4 col-form-label text-md-right">Account No</label>
+                                            <div class="col-md-6">
+                                                <input id="password" type="text" class="form-control " value="{{ profile.acct_no }}" name="acct_no" required="">
+                                                                                            </div>
+                                        </div>
+
+                                    
+
+                                        <div class="form-group row">
+                                            <label for="referral_id" class="col-4 col-form-label text-md-right">IFSC Code</label> 
+                                            <div class="col-md-6">
+                                                
+                                                                                                            <input id="ifsc_code" type="text" class="form-control " value="{{ profile.ifsc_code }} " name="ifsc_code" autocomplete="ifsc_code">
+                                                                                                         
+                                                      
+                                            </div>
+                                        </div> 
+                                       
+                                   
+                        
+                                        <div class="form-group row mb-0">
+                                            <div class="col-md-6 offset-md-4">
+                                                <button type="submit" class="btn btn-primary">SAVE
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+				
+              
+            </div>
+					</div>
+				</div>
+      </div>
+
+
+					 </div>
+				<!-- content-wrapper ends -->
+{% endblock %}
